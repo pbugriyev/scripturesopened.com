@@ -327,6 +327,7 @@ class ResourcesCardTests(unittest.TestCase):
             self.assertNotIn(".pdf", url.lower(), url)
             if url.startswith("http"):
                 allowed = (
+                    "https://scripturesopened.com/",
                     "https://www.etsy.com/",
                     "https://www.youtube.com/",
                     "https://buymeacoffee.com/",
