@@ -1,7 +1,7 @@
 """Checks for the resources page product cards.
 
-Four original packs, then eight Chapter 1 and five Chapter 2 Luke sermon studies.
-Chapter 3 and the sermon companion stay off the site.
+Four original packs, eight Chapter 1 studies, five Chapter 2 studies,
+and Luke 3:1–20 and 3:21–22. Luke 3:23–38 and the companion stay off the site.
 Previews are small JPEGs only. YouTube videos are described as free;
 printable packets are described as paid.
 """
@@ -85,20 +85,18 @@ PACKS = [
     },
 ]
 
-# Still unpublished: Chapter 3 and the companion.
+# Still unpublished: Luke 3:23–38 and the companion.
 EXCLUDED_LISTING_IDS = (
-    "4611430379",
-    "4611450638",
     "4611433847",
     "4609536948",
 )
 
 EXCLUDED_NEEDLES = (
     "luke_companion",
-    "luke_sermon_3_",
+    "luke_sermon_3_23",
     "Sermon Companion",
     "ETSY_URL_HERE",
-    "Luke 3:",
+    "Luke 3:23",
     "Helm",
     "Chapell",
     "Crossway",
@@ -120,6 +118,8 @@ SERMONS = [
     ("2_15-21", "Luke 2:15–21", 39, "going to see, tell, and treasure", "https://www.etsy.com/listing/4611419309/luke-215-21-expository-sermon-study-pdf"),
     ("2_22-40", "Luke 2:22–40", 48, "Jesus presented at the temple", "https://www.etsy.com/listing/4626521345/luke-222-40-expository-sermon-study-pdf"),
     ("2_41-52", "Luke 2:41–52", 46, "the boy Jesus in the temple", "https://www.etsy.com/listing/4611438882/luke-241-52-expository-sermon-study-pdf"),
+    ("3_1-20", "Luke 3:1–20", 59, "John the Baptist preparing the way", "https://www.etsy.com/listing/4611430379"),
+    ("3_21-22", "Luke 3:21–22", 35, "the baptism of Jesus", "https://www.etsy.com/listing/4611450638"),
 ]
 
 
@@ -246,10 +246,10 @@ class ResourcesCardTests(unittest.TestCase):
         parser.feed(cls.html)
         cls.products = parser.products
 
-    def test_seventeen_cards_including_luke_2_41_52(self) -> None:
-        self.assertEqual(len(SERMONS), 13)
-        self.assertEqual(len(self.products), 17)
-        self.assertEqual(len(PACKS) + len(SERMONS), 17)
+    def test_nineteen_cards_including_luke_3_1_20_and_3_21_22(self) -> None:
+        self.assertEqual(len(SERMONS), 15)
+        self.assertEqual(len(self.products), 19)
+        self.assertEqual(len(PACKS) + len(SERMONS), 19)
         for got, expected in zip(self.products[:4], PACKS):
             self.assertEqual(got["title"], expected["title"])
             self.assertEqual(got["blurbs"], [expected["blurb"]])
@@ -280,7 +280,7 @@ class ResourcesCardTests(unittest.TestCase):
         leftovers = [
             path.name
             for path in (ROOT / "assets" / "products").glob("*")
-            if "luke_companion" in path.name or "luke_sermon_2_33" in path.name or "luke_sermon_3_" in path.name
+            if "luke_companion" in path.name or "luke_sermon_2_33" in path.name or "luke_sermon_3_23" in path.name
         ]
         self.assertEqual(leftovers, [])
 
@@ -290,7 +290,7 @@ class ResourcesCardTests(unittest.TestCase):
         sermon_names = sorted(f"luke_sermon_{ref}{suffix}.jpg" for ref, *_ in SERMONS for suffix in ("", "_s1", "_s2", "_s3"))
         expected = sorted([Path(rel).name for rel in UNCHANGED_SHA256] + sermon_names)
         self.assertEqual(on_disk, expected)
-        self.assertEqual(len(sermon_names), 52)
+        self.assertEqual(len(sermon_names), 60)
         for rel, digest in UNCHANGED_SHA256.items():
             self.assertEqual(sha256(ROOT / rel), digest, rel)
 
@@ -375,7 +375,7 @@ class ResourcesCardTests(unittest.TestCase):
         )
         self.assertEqual(
             lastmods,
-            ["2026-11-25", "2026-11-26", "2026-11-25", "2026-11-25", "2026-11-25"],
+            ["2026-11-25", "2026-12-07", "2026-11-25", "2026-11-25", "2026-11-25"],
         )
         self.assertNotIn("404", xml)
 
