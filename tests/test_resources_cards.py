@@ -109,12 +109,12 @@ SERMONS = [
     ("1_46-56", "Luke 1:46–56", 43, "Mary’s song of praise, the Magnificat", "https://www.etsy.com/listing/4611426808/luke-146-56-expository-sermon-study-pdf"),
     ("1_57-66", "Luke 1:57–66", 41, "the naming of John", "https://www.etsy.com/listing/4611410373/luke-157-66-expository-sermon-study-pdf"),
     ("1_67-75", "Luke 1:67–75", 38, "Zechariah’s song", "https://www.etsy.com/listing/4611412571/luke-167-75-expository-sermon-study-pdf"),
-    ("1_76-80", "Luke 1:76–80", 38, "the dawn from on high", "https://www.etsy.com/listing/4611431830/luke-176-80-expository-sermon-study-pdf"),
-    ("2_1-7", "Luke 2:1–7", 38, "the birth of Jesus Christ", "https://www.etsy.com/listing/4611433106/luke-21-7-expository-sermon-study-pdf"),
+    ("1_76-80", "Luke 1:76–80", 36, "the dawn from on high", "https://www.etsy.com/listing/4611431830/luke-176-80-expository-sermon-study-pdf"),
+    ("2_1-7", "Luke 2:1–7", 37, "the birth of Jesus Christ", "https://www.etsy.com/listing/4611433106/luke-21-7-expository-sermon-study-pdf"),
     ("2_8-14", "Luke 2:8–14", 38, "the shepherds and the angels", "https://www.etsy.com/listing/4611418001/luke-28-14-expository-sermon-study-pdf"),
-    ("2_15-21", "Luke 2:15–21", 39, "going to see, tell, and treasure", "https://www.etsy.com/listing/4611419309/luke-215-21-expository-sermon-study-pdf"),
-    ("2_22-40", "Luke 2:22–40", 48, "Jesus presented at the temple", "https://www.etsy.com/listing/4626521345/luke-222-40-expository-sermon-study-pdf"),
-    ("2_41-52", "Luke 2:41–52", 46, "the boy Jesus in the temple", "https://www.etsy.com/listing/4611438882/luke-241-52-expository-sermon-study-pdf"),
+    ("2_15-21", "Luke 2:15–21", 38, "going to see, tell, and treasure", "https://www.etsy.com/listing/4611419309/luke-215-21-expository-sermon-study-pdf"),
+    ("2_22-40", "Luke 2:22–40", 45, "Jesus presented at the temple", "https://www.etsy.com/listing/4626521345/luke-222-40-expository-sermon-study-pdf"),
+    ("2_41-52", "Luke 2:41–52", 44, "the boy Jesus in the temple", "https://www.etsy.com/listing/4611438882/luke-241-52-expository-sermon-study-pdf"),
     ("3_1-20", "Luke 3:1–20", 59, "John the Baptist preparing the way", "https://www.etsy.com/listing/4611430379"),
     ("3_21-22", "Luke 3:21–22", 35, "the baptism of Jesus", "https://www.etsy.com/listing/4611450638"),
     ("3_23-38", "Luke 3:23–38", 35, "the genealogy of Jesus", "https://www.etsy.com/listing/4611433847"),
@@ -374,7 +374,7 @@ class ResourcesCardTests(unittest.TestCase):
         )
         self.assertEqual(
             lastmods,
-            ["2026-11-25", "2026-12-08", "2026-11-25", "2026-11-25", "2026-11-25"],
+            ["2026-11-25", "2026-12-19", "2026-11-25", "2026-11-25", "2026-11-25"],
         )
         self.assertNotIn("404", xml)
 
