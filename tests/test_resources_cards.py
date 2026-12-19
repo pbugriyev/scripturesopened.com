@@ -1,7 +1,7 @@
 """Checks for the resources page product cards.
 
 Four original packs, eight Chapter 1 studies, five Chapter 2 studies,
-Luke 3:1–20, 3:21–22, and 3:23–38. The sermon companion stays off the site.
+Luke 3:1–20, 3:21–22, 3:23–38, and 4:1–13. The sermon companion stays off the site.
 Previews are small JPEGs only. YouTube videos are described as free;
 printable packets are described as paid.
 """
@@ -118,6 +118,7 @@ SERMONS = [
     ("3_1-20", "Luke 3:1–20", 59, "John the Baptist preparing the way", "https://www.etsy.com/listing/4611430379"),
     ("3_21-22", "Luke 3:21–22", 35, "the baptism of Jesus", "https://www.etsy.com/listing/4611450638"),
     ("3_23-38", "Luke 3:23–38", 35, "the genealogy of Jesus", "https://www.etsy.com/listing/4611433847"),
+    ("4_1-13", "Luke 4:1–13", 43, "the temptation of Jesus", "https://www.etsy.com/listing/4644243943"),
 ]
 
 
@@ -244,10 +245,10 @@ class ResourcesCardTests(unittest.TestCase):
         parser.feed(cls.html)
         cls.products = parser.products
 
-    def test_twenty_cards_including_luke_3_23_38(self) -> None:
-        self.assertEqual(len(SERMONS), 16)
-        self.assertEqual(len(self.products), 20)
-        self.assertEqual(len(PACKS) + len(SERMONS), 20)
+    def test_twenty_one_cards_including_luke_4_1_13(self) -> None:
+        self.assertEqual(len(SERMONS), 17)
+        self.assertEqual(len(self.products), 21)
+        self.assertEqual(len(PACKS) + len(SERMONS), 21)
         for got, expected in zip(self.products[:4], PACKS):
             self.assertEqual(got["title"], expected["title"])
             self.assertEqual(got["blurbs"], [expected["blurb"]])
@@ -288,7 +289,7 @@ class ResourcesCardTests(unittest.TestCase):
         sermon_names = sorted(f"luke_sermon_{ref}{suffix}.jpg" for ref, *_ in SERMONS for suffix in ("", "_s1", "_s2", "_s3"))
         expected = sorted([Path(rel).name for rel in UNCHANGED_SHA256] + sermon_names)
         self.assertEqual(on_disk, expected)
-        self.assertEqual(len(sermon_names), 64)
+        self.assertEqual(len(sermon_names), 68)
         for rel, digest in UNCHANGED_SHA256.items():
             self.assertEqual(sha256(ROOT / rel), digest, rel)
 
